@@ -77,37 +77,18 @@
  &lt;a class="anchor" href="#stairway-games-senior-gameplay-programmer">#&lt;/a>
 &lt;/h3>
 &lt;p>&lt;em>Aug 2024 – present, Remote, ID&lt;/em>&lt;/p>
-&lt;p>&lt;a href="https://store.steampowered.com/app/1158160/Coral_Island/">Coral Island&lt;/a>, Unreal Engine 4&lt;/p></description></item><item><title>Projects</title><link>https://rezonated.github.io/projects/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://rezonated.github.io/projects/</guid><description>&lt;p>A list of my past and current projects:&lt;/p>
-&lt;p>&lt;a href="https://rezonated.github.io/wiki/">Project Wiki&lt;/a>&lt;/p>
-&lt;details>
- &lt;summary>&lt;span style="font-size: 1.25em; font-weight: bold;">ue-restyle&lt;/span>&lt;/summary>
- &lt;p>My fork of &lt;a href="https://github.com/AgitoReiKen/ue-restyle">Restyle&lt;/a>, an Unreal Engine 5 plugin that redesigns graph editors. My version adds compatibility for major engine updates.&lt;/p>
-&lt;p>&lt;strong>Technologies:&lt;/strong>&lt;/p>
+&lt;p>&lt;a href="https://store.steampowered.com/app/1158160/Coral_Island/">Coral Island&lt;/a>, Unreal Engine 4&lt;/p></description></item><item><title>Projects</title><link>https://rezonated.github.io/projects/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://rezonated.github.io/projects/</guid><description>&lt;details>
+ &lt;summary>&lt;span style="font-size: 1.25em; font-weight: bold;">Coral Island&lt;/span>&lt;/summary>
+ &lt;p>A farming and life sim, shipped on PC, PS5, Xbox and Nintendo Switch 2. I work on it at Stairway Games, first as Gameplay Programmer and now as Senior Gameplay Programmer.&lt;/p>
+&lt;p>&lt;strong>Contributions:&lt;/strong>&lt;/p>
 &lt;ul>
-&lt;li>Unreal Engine 5&lt;/li>
-&lt;li>C++&lt;/li>
-&lt;li>Slate UI&lt;/li>
+&lt;li>Crossplay across Steam and current-gen consoles via Epic Online Services&lt;/li>
+&lt;li>Client-side prediction for interactions in Switch 2-hosted sessions, with host authority and rollback on refusal&lt;/li>
+&lt;li>Multiplayer sync for cutscenes, dialogues and festivals, using ReplicationGraph and push-model networking&lt;/li>
+&lt;li>400+ live-title fixes: crashes, multiplayer desyncs, save corruption and UI&lt;/li>
+&lt;li>Interior lighting pipeline extensions and in-game debug tools for artists and designers&lt;/li>
 &lt;/ul>
-&lt;p>&lt;a href="https://github.com/rezonated/ue-restyle">GitHub repo&lt;/a>&lt;/p>
-&lt;p align="center">
- &lt;img src="https://camo.githubusercontent.com/d35d3a578222b7c17f46501e94b522a26d1e87f8a43232d682916de7890b8c35/68747470733a2f2f696d61676573322e696d67626f782e636f6d2f34322f63322f796b4b54633831595f6f2e706e67" alt="ue-restyle">
-&lt;/p>
-
- &lt;/details>
- 
-&lt;hr>
-&lt;details>
- &lt;summary>&lt;span style="font-size: 1.25em; font-weight: bold;">OpenAI Unreal&lt;/span>&lt;/summary>
- &lt;p>A plugin that wraps OpenAI API and exposes its functionality to Unreal Engine&amp;rsquo;s Blueprint system.&lt;/p>
-&lt;p>&lt;strong>Technologies:&lt;/strong>&lt;/p>
-&lt;ul>
-&lt;li>Unreal Engine 5&lt;/li>
-&lt;li>C++&lt;/li>
-&lt;li>HTTP&lt;/li>
-&lt;li>JSON&lt;/li>
-&lt;li>Unreal automation suite functional tests&lt;/li>
-&lt;/ul>
-&lt;p>&lt;a href="https://github.com/rezonated/openai-unreal">GitHub repo&lt;/a>&lt;/p></description></item><item><title>V's Personal Interview Preparation Note</title><link>https://rezonated.github.io/intv_prep/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://rezonated.github.io/intv_prep/</guid><description>&lt;p>Wow you found this page, welcome! It&amp;rsquo;s either you;&lt;/p>
+&lt;p>&lt;strong>Technologies:&lt;/strong>&lt;/p></description></item><item><title>V's Personal Interview Preparation Note</title><link>https://rezonated.github.io/intv_prep/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://rezonated.github.io/intv_prep/</guid><description>&lt;p>Wow you found this page, welcome! It&amp;rsquo;s either you;&lt;/p>
 &lt;ul>
 &lt;li>Typed the correct URL (if that&amp;rsquo;s the case, congrats!)&lt;/li>
 &lt;li>One of people that I trust and owe something to, so I hope this can help and paid a bit of something I owed&lt;/li>
