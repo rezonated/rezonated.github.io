@@ -56,8 +56,28 @@
  
  title="One of festival minigames that players can play in Coral Island" />
 &lt;/p>&lt;/p>
-&lt;p>At the time this feature was developed, it hadn&amp;rsquo;t yet been made to work with multiplayer. Even though Coral Island is a co-op game, not a competitive one, Unreal Engine still adopts a server-authoritative multiplayer model.&lt;/p></description></item><item><title>CV</title><link>https://rezonated.github.io/cv/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://rezonated.github.io/cv/</guid><description>&lt;p>&lt;a href="https://rezonated.github.io/cv/Vanan%20Andreas%20-%20CV%20Sept%2026.pdf">Download&lt;/a>&lt;/p>
-&lt;embed src="https://rezonated.github.io/cv/Vanan%20Andreas%20-%20CV%20Sept%2026.pdf" type="application/pdf" width="100%" height="1200px"></description></item><item><title>Projects</title><link>https://rezonated.github.io/projects/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://rezonated.github.io/projects/</guid><description>&lt;p>A list of my past and current projects:&lt;/p>
+&lt;p>At the time this feature was developed, it hadn&amp;rsquo;t yet been made to work with multiplayer. Even though Coral Island is a co-op game, not a competitive one, Unreal Engine still adopts a server-authoritative multiplayer model.&lt;/p></description></item><item><title>CV</title><link>https://rezonated.github.io/cv/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://rezonated.github.io/cv/</guid><description>&lt;p>&lt;a href="https://rezonated.github.io/cv/Vanan%20Andreas%20-%20CV.pdf">Download PDF&lt;/a>&lt;/p>
+&lt;ul>
+&lt;li>Phone: +62 851 7114 9600&lt;/li>
+&lt;li>Email: &lt;a href="mailto:rezonated@gmail.com">rezonated@gmail.com&lt;/a>&lt;/li>
+&lt;li>Location: Indonesia (open to relocation)&lt;/li>
+&lt;li>GitHub: &lt;a href="https://github.com/rezonated">rezonated&lt;/a>&lt;/li>
+&lt;/ul>
+&lt;h2 class="heading" id="summary">
+ Summary
+ &lt;a class="anchor" href="#summary">#&lt;/a>
+&lt;/h2>
+&lt;p>Gameplay programmer with 5+ years in Unreal and Unity, from AR/VR apps to shipped multiplayer games on PC, mobile and consoles. Focused on networked gameplay and on editor and debug tools for designers and artists.&lt;/p>
+&lt;h2 class="heading" id="experience">
+ Experience
+ &lt;a class="anchor" href="#experience">#&lt;/a>
+&lt;/h2>
+&lt;h3 class="heading" id="stairway-games-senior-gameplay-programmer">
+ &lt;strong>&lt;a href="https://stairwaygames.com/">Stairway Games&lt;/a>&lt;/strong>, Senior Gameplay Programmer
+ &lt;a class="anchor" href="#stairway-games-senior-gameplay-programmer">#&lt;/a>
+&lt;/h3>
+&lt;p>&lt;em>Aug 2024 – present, Remote, ID&lt;/em>&lt;/p>
+&lt;p>&lt;a href="https://store.steampowered.com/app/1158160/Coral_Island/">Coral Island&lt;/a>, Unreal Engine 4&lt;/p></description></item><item><title>Projects</title><link>https://rezonated.github.io/projects/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://rezonated.github.io/projects/</guid><description>&lt;p>A list of my past and current projects:&lt;/p>
 &lt;p>&lt;a href="https://rezonated.github.io/wiki/">Project Wiki&lt;/a>&lt;/p>
 &lt;details>
  &lt;summary>&lt;span style="font-size: 1.25em; font-weight: bold;">ue-restyle&lt;/span>&lt;/summary>
