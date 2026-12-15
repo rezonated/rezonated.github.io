@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 784" role="img" aria-labelledby="t d">
+<title id="t">A Mass chunk compared with actors on the heap</title>
+<desc id="d">Top: one 8 KB chunk of the Fish archetype holds 120 fish as six arrays: entity handles, then FFishMotionFragment, FFishWanderFragment, FFishFlockFragment, FFishGridCellFragment and FFishInstanceFragment. A processor walks the motion array from element 0 to 119 in order. Bottom: a TArray of AActor_Fish pointers points to actor objects scattered on the heap, and each actor points to its root and mesh components in further allocations.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dadada"/></marker><marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9887ef"/></marker></defs>
+<text x="16" y="32" font-family="system-ui, Segoe UI, sans-serif" font-size="20" font-weight="600" fill="#dadada">Mass: one 8 KB chunk of the Fish archetype</text>
+<text x="16" y="56" font-family="system-ui, Segoe UI, sans-serif" font-size="16" fill="#8c8c8c">120 fish. One array per fragment type, entity handles first.</text>
+<rect x="8" y="70" width="784" height="292" rx="6" fill="none" stroke="#8c8c8c" stroke-width="1.5"/>
+<text x="24" y="106" font-family="ui-monospace, Consolas, monospace" font-size="16" fill="#dadada">FMassEntityHandle</text>
+<rect x="244" y="84" width="40" height="32" rx="3" fill="#338ced" fill-opacity="0.35" stroke="#338ced" stroke-width="1.5"/><text x="264" y="105" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">0</text>
+<rect x="288" y="84" width="40" height="32" rx="3" fill="#338ced" fill-opacity="0.35" stroke="#338ced" stroke-width="1.5"/><text x="308" y="105" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">1</text>
+<rect x="332" y="84" width="40" height="32" rx="3" fill="#338ced" fill-opacity="0.35" stroke="#338ced" stroke-width="1.5"/><text x="352" y="105" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">2</text>
+<rect x="376" y="84" width="40" height="32" rx="3" fill="#338ced" fill-opacity="0.35" stroke="#338ced" stroke-width="1.5"/><text x="396" y="105" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">3</text>
+<rect x="420" y="84" width="40" height="32" rx="3" fill="#338ced" fill-opacity="0.35" stroke="#338ced" stroke-width="1.5"/><text x="440" y="105" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">4</text>
+<rect x="464" y="84" width="40" height="32" rx="3" fill="#338ced" fill-opacity="0.35" stroke="#338ced" stroke-width="1.5"/><text x="484" y="105" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">5</text>
+<text x="530" y="106" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="16" fill="#8c8c8c">...</text>
+<rect x="552" y="84" width="40" height="32" rx="3" fill="#338ced" fill-opacity="0.35" stroke="#338ced" stroke-width="1.5"/><text x="572" y="105" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">119</text>
+<text x="776" y="106" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="16" fill="#8c8c8c">960 B</text>
+<text x="24" y="148" font-family="ui-monospace, Consolas, monospace" font-size="16" fill="#dadada">FFishMotionFragment</text>
+<rect x="244" y="126" width="40" height="32" rx="3" fill="#e76624" fill-opacity="0.35" stroke="#e76624" stroke-width="1.5"/><text x="264" y="147" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">0</text>
+<rect x="288" y="126" width="40" height="32" rx="3" fill="#e76624" fill-opacity="0.35" stroke="#e76624" stroke-width="1.5"/><text x="308" y="147" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">1</text>
+<rect x="332" y="126" width="40" height="32" rx="3" fill="#e76624" fill-opacity="0.35" stroke="#e76624" stroke-width="1.5"/><text x="352" y="147" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">2</text>
+<rect x="376" y="126" width="40" height="32" rx="3" fill="#e76624" fill-opacity="0.35" stroke="#e76624" stroke-width="1.5"/><text x="396" y="147" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">3</text>
+<rect x="420" y="126" width="40" height="32" rx="3" fill="#e76624" fill-opacity="0.35" stroke="#e76624" stroke-width="1.5"/><text x="440" y="147" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">4</text>
+<rect x="464" y="126" width="40" height="32" rx="3" fill="#e76624" fill-opacity="0.35" stroke="#e76624" stroke-width="1.5"/><text x="484" y="147" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">5</text>
+<text x="530" y="148" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="16" fill="#8c8c8c">...</text>
+<rect x="552" y="126" width="40" height="32" rx="3" fill="#e76624" fill-opacity="0.35" stroke="#e76624" stroke-width="1.5"/><text x="572" y="147" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">119</text>
+<text x="776" y="148" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="16" fill="#8c8c8c">2,880 B</text>
+<text x="24" y="212" font-family="ui-monospace, Consolas, monospace" font-size="16" fill="#dadada">FFishWanderFragment</text>
+<rect x="244" y="190" width="40" height="32" rx="3" fill="#00a888" fill-opacity="0.35" stroke="#00a888" stroke-width="1.5"/><text x="264" y="211" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">0</text>
+<rect x="288" y="190" width="40" height="32" rx="3" fill="#00a888" fill-opacity="0.35" stroke="#00a888" stroke-width="1.5"/><text x="308" y="211" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">1</text>
+<rect x="332" y="190" width="40" height="32" rx="3" fill="#00a888" fill-opacity="0.35" stroke="#00a888" stroke-width="1.5"/><text x="352" y="211" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">2</text>
+<rect x="376" y="190" width="40" height="32" rx="3" fill="#00a888" fill-opacity="0.35" stroke="#00a888" stroke-width="1.5"/><text x="396" y="211" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">3</text>
+<rect x="420" y="190" width="40" height="32" rx="3" fill="#00a888" fill-opacity="0.35" stroke="#00a888" stroke-width="1.5"/><text x="440" y="211" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">4</text>
+<rect x="464" y="190" width="40" height="32" rx="3" fill="#00a888" fill-opacity="0.35" stroke="#00a888" stroke-width="1.5"/><text x="484" y="211" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">5</text>
+<text x="530" y="212" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="16" fill="#8c8c8c">...</text>
+<rect x="552" y="190" width="40" height="32" rx="3" fill="#00a888" fill-opacity="0.35" stroke="#00a888" stroke-width="1.5"/><text x="572" y="211" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">119</text>
+<text x="776" y="212" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="16" fill="#8c8c8c">2,880 B</text>
+<text x="24" y="254" font-family="ui-monospace, Consolas, monospace" font-size="16" fill="#dadada">FFishFlockFragment</text>
+<rect x="244" y="232" width="40" height="32" rx="3" fill="#d28e05" fill-opacity="0.35" stroke="#d28e05" stroke-width="1.5"/><text x="264" y="253" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">0</text>
+<rect x="288" y="232" width="40" height="32" rx="3" fill="#d28e05" fill-opacity="0.35" stroke="#d28e05" stroke-width="1.5"/><text x="308" y="253" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">1</text>
+<rect x="332" y="232" width="40" height="32" rx="3" fill="#d28e05" fill-opacity="0.35" stroke="#d28e05" stroke-width="1.5"/><text x="352" y="253" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">2</text>
+<rect x="376" y="232" width="40" height="32" rx="3" fill="#d28e05" fill-opacity="0.35" stroke="#d28e05" stroke-width="1.5"/><text x="396" y="253" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">3</text>
+<rect x="420" y="232" width="40" height="32" rx="3" fill="#d28e05" fill-opacity="0.35" stroke="#d28e05" stroke-width="1.5"/><text x="440" y="253" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">4</text>
+<rect x="464" y="232" width="40" height="32" rx="3" fill="#d28e05" fill-opacity="0.35" stroke="#d28e05" stroke-width="1.5"/><text x="484" y="253" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">5</text>
+<text x="530" y="254" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="16" fill="#8c8c8c">...</text>
+<rect x="552" y="232" width="40" height="32" rx="3" fill="#d28e05" fill-opacity="0.35" stroke="#d28e05" stroke-width="1.5"/><text x="572" y="253" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">119</text>
+<text x="776" y="254" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="16" fill="#8c8c8c">480 B</text>
+<text x="24" y="296" font-family="ui-monospace, Consolas, monospace" font-size="16" fill="#dadada">FFishGridCellFragment</text>
+<rect x="244" y="274" width="40" height="32" rx="3" fill="#e24d8b" fill-opacity="0.35" stroke="#e24d8b" stroke-width="1.5"/><text x="264" y="295" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">0</text>
+<rect x="288" y="274" width="40" height="32" rx="3" fill="#e24d8b" fill-opacity="0.35" stroke="#e24d8b" stroke-width="1.5"/><text x="308" y="295" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">1</text>
+<rect x="332" y="274" width="40" height="32" rx="3" fill="#e24d8b" fill-opacity="0.35" stroke="#e24d8b" stroke-width="1.5"/><text x="352" y="295" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">2</text>
+<rect x="376" y="274" width="40" height="32" rx="3" fill="#e24d8b" fill-opacity="0.35" stroke="#e24d8b" stroke-width="1.5"/><text x="396" y="295" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">3</text>
+<rect x="420" y="274" width="40" height="32" rx="3" fill="#e24d8b" fill-opacity="0.35" stroke="#e24d8b" stroke-width="1.5"/><text x="440" y="295" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">4</text>
+<rect x="464" y="274" width="40" height="32" rx="3" fill="#e24d8b" fill-opacity="0.35" stroke="#e24d8b" stroke-width="1.5"/><text x="484" y="295" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">5</text>
+<text x="530" y="296" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="16" fill="#8c8c8c">...</text>
+<rect x="552" y="274" width="40" height="32" rx="3" fill="#e24d8b" fill-opacity="0.35" stroke="#e24d8b" stroke-width="1.5"/><text x="572" y="295" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">119</text>
+<text x="776" y="296" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="16" fill="#8c8c8c">480 B</text>
+<text x="24" y="338" font-family="ui-monospace, Consolas, monospace" font-size="16" fill="#dadada">FFishInstanceFragment</text>
+<rect x="244" y="316" width="40" height="32" rx="3" fill="#0aac23" fill-opacity="0.35" stroke="#0aac23" stroke-width="1.5"/><text x="264" y="337" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">0</text>
+<rect x="288" y="316" width="40" height="32" rx="3" fill="#0aac23" fill-opacity="0.35" stroke="#0aac23" stroke-width="1.5"/><text x="308" y="337" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">1</text>
+<rect x="332" y="316" width="40" height="32" rx="3" fill="#0aac23" fill-opacity="0.35" stroke="#0aac23" stroke-width="1.5"/><text x="352" y="337" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">2</text>
+<rect x="376" y="316" width="40" height="32" rx="3" fill="#0aac23" fill-opacity="0.35" stroke="#0aac23" stroke-width="1.5"/><text x="396" y="337" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">3</text>
+<rect x="420" y="316" width="40" height="32" rx="3" fill="#0aac23" fill-opacity="0.35" stroke="#0aac23" stroke-width="1.5"/><text x="440" y="337" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">4</text>
+<rect x="464" y="316" width="40" height="32" rx="3" fill="#0aac23" fill-opacity="0.35" stroke="#0aac23" stroke-width="1.5"/><text x="484" y="337" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">5</text>
+<text x="530" y="338" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="16" fill="#8c8c8c">...</text>
+<rect x="552" y="316" width="40" height="32" rx="3" fill="#0aac23" fill-opacity="0.35" stroke="#0aac23" stroke-width="1.5"/><text x="572" y="337" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#dadada">119</text>
+<text x="776" y="338" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="16" fill="#8c8c8c">480 B</text>
+<text x="24" y="178" font-family="system-ui, Segoe UI, sans-serif" font-size="16" fill="#dadada">processor reads in order</text>
+<line x1="244" y1="173" x2="590" y2="173" stroke="#dadada" stroke-width="2" marker-end="url(#ah)"/>
+<text x="16" y="392" font-family="system-ui, Segoe UI, sans-serif" font-size="16" fill="#dadada">UMassProcessor_FishSimulate walks each array front to back.</text>
+<text x="16" y="416" font-family="system-ui, Segoe UI, sans-serif" font-size="15" fill="#8c8c8c">120 × 68 B = 8,160 B used of 8,192 B. FFishProfileFragment is shared, stored once per spawn area.</text>
+<text x="16" y="470" font-family="system-ui, Segoe UI, sans-serif" font-size="20" font-weight="600" fill="#dadada">Actors: one AActor_Fish per fish</text>
+<text x="16" y="494" font-family="system-ui, Segoe UI, sans-serif" font-size="16" fill="#8c8c8c">Each object is its own allocation, reached through a pointer.</text>
+<text x="16" y="520" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#dadada">TArray&lt;AActor_Fish*&gt;</text>
+<rect x="16" y="546" width="80" height="32" rx="3" fill="#8c8c8c" fill-opacity="0.15" stroke="#8c8c8c"/><text x="56" y="567" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#dadada">[0]</text>
+<rect x="16" y="584" width="80" height="32" rx="3" fill="#8c8c8c" fill-opacity="0.15" stroke="#8c8c8c"/><text x="56" y="605" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#dadada">[1]</text>
+<rect x="16" y="622" width="80" height="32" rx="3" fill="#8c8c8c" fill-opacity="0.15" stroke="#8c8c8c"/><text x="56" y="643" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#dadada">[2]</text>
+<text x="56" y="680" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="16" fill="#8c8c8c">...</text>
+<rect x="124" y="530" width="660" height="212" rx="6" fill="none" stroke="#8c8c8c" stroke-dasharray="5 4"/>
+<text x="774" y="734" text-anchor="end" font-family="system-ui, Segoe UI, sans-serif" font-size="15" fill="#8c8c8c">heap</text>
+<rect x="440" y="582" width="44" height="30" rx="3" fill="none" stroke="#8c8c8c" stroke-dasharray="2 3" stroke-width="1.5"/>
+<rect x="250" y="652" width="44" height="30" rx="3" fill="none" stroke="#8c8c8c" stroke-dasharray="2 3" stroke-width="1.5"/>
+<rect x="720" y="660" width="40" height="30" rx="3" fill="none" stroke="#8c8c8c" stroke-dasharray="2 3" stroke-width="1.5"/>
+<rect x="700" y="542" width="40" height="30" rx="3" fill="none" stroke="#8c8c8c" stroke-dasharray="2 3" stroke-width="1.5"/>
+<rect x="520" y="550" width="120" height="30" rx="3" fill="#9887ef" fill-opacity="0.3" stroke="#9887ef" stroke-width="1.5"/><text x="580" y="570" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#dadada">AActor_Fish</text>
+<rect x="330" y="620" width="120" height="30" rx="3" fill="#9887ef" fill-opacity="0.3" stroke="#9887ef" stroke-width="1.5"/><text x="390" y="640" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#dadada">AActor_Fish</text>
+<rect x="170" y="690" width="120" height="30" rx="3" fill="#9887ef" fill-opacity="0.3" stroke="#9887ef" stroke-width="1.5"/><text x="230" y="710" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#dadada">AActor_Fish</text>
+<rect x="330" y="550" width="64" height="30" rx="3" fill="#e76624" fill-opacity="0.2" stroke="#e76624" stroke-width="1.5"/><text x="362" y="570" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif" font-size="15" fill="#dadada">root</text>
+<rect x="560" y="620" width="64" height="30" rx="3" fill="#e76624" fill-opacity="0.2" stroke="#e76624" stroke-width="1.5"/><text x="592" y="640" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif" font-size="15" fill="#dadada">root</text>
+<rect x="600" y="690" width="64" height="30" rx="3" fill="#e76624" fill-opacity="0.2" stroke="#e76624" stroke-width="1.5"/><text x="632" y="710" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif" font-size="15" fill="#dadada">root</text>
+<rect x="680" y="594" width="64" height="30" rx="3" fill="#8c8c8c" fill-opacity="0.15" stroke="#8c8c8c" stroke-width="1.5"/><text x="712" y="614" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif" font-size="15" fill="#dadada">mesh</text>
+<rect x="230" y="570" width="64" height="30" rx="3" fill="#8c8c8c" fill-opacity="0.15" stroke="#8c8c8c" stroke-width="1.5"/><text x="262" y="590" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif" font-size="15" fill="#dadada">mesh</text>
+<rect x="380" y="690" width="64" height="30" rx="3" fill="#8c8c8c" fill-opacity="0.15" stroke="#8c8c8c" stroke-width="1.5"/><text x="412" y="710" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif" font-size="15" fill="#dadada">mesh</text>
+<path d="M96,562 C200,532 450,530 576,548" fill="none" stroke="#dadada" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M96,600 C180,605 260,635 328,635" fill="none" stroke="#dadada" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M96,638 C130,670 130,705 168,705" fill="none" stroke="#dadada" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M520,565 L396,565" fill="none" stroke="#9887ef" stroke-width="1.5" marker-end="url(#av)"/>
+<path d="M640,572 L686,592" fill="none" stroke="#9887ef" stroke-width="1.5" marker-end="url(#av)"/>
+<path d="M450,635 L558,635" fill="none" stroke="#9887ef" stroke-width="1.5" marker-end="url(#av)"/>
+<path d="M350,620 C330,604 300,602 296,602" fill="none" stroke="#9887ef" stroke-width="1.5" marker-end="url(#av)"/>
+<path d="M290,705 L378,705" fill="none" stroke="#9887ef" stroke-width="1.5" marker-end="url(#av)"/>
+<path d="M270,690 C380,658 520,658 610,688" fill="none" stroke="#9887ef" stroke-width="1.5" marker-end="url(#av)"/>
+<text x="16" y="772" font-family="system-ui, Segoe UI, sans-serif" font-size="15" fill="#8c8c8c">root: USphereComponent, holds the transform. mesh: UStaticMeshComponent.</text>
+</svg>

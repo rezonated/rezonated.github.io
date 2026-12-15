@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 1686" role="img">
+<title>Memory layout of std and Unreal containers</title>
+<desc>Sketches of std::vector, std::list, std::unordered_map, std::deque, TArray and TMap. The vector and TArray keep one contiguous block. The list and unordered_map allocate one node per element. The deque keeps fixed-size blocks behind an array of pointers. TMap stores key-value pairs in a sparse array and finds them through a hash array.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8c8c8c"/></marker>
+<marker id="as" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8c8c8c"/></marker>
+</defs>
+<rect width="480" height="1686" fill="#1e1e1e"/>
+<rect x="16" y="7" width="14" height="14" rx="2" fill="#338ced" fill-opacity=".28" stroke="#338ced" stroke-width="1.5"/>
+<text x="38" y="18" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#dadada">container object</text>
+<rect x="16" y="31" width="14" height="14" rx="2" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<text x="38" y="42" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#dadada">element storage</text>
+<rect x="250" y="7" width="14" height="14" rx="2" fill="#d28e05" fill-opacity=".28" stroke="#d28e05" stroke-width="1.5"/>
+<text x="272" y="18" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#dadada">hash buckets</text>
+<rect x="250" y="31" width="14" height="14" rx="2" fill="#e24d8b" fill-opacity=".28" stroke="#e24d8b" stroke-width="1.5"/>
+<text x="272" y="42" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#dadada">free slot</text>
+<line x1="16" y1="70" x2="464" y2="70" stroke="#3a3a3a"/>
+<text x="16" y="92" text-anchor="start" font-family="ui-monospace, Consolas, monospace" font-size="17" font-weight="700" fill="#dadada">std::vector&lt;T&gt;</text>
+<text x="16" y="114" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#8c8c8c">three pointers, one contiguous heap block</text>
+<rect x="42" y="136" width="120" height="32" rx="3" fill="#338ced" fill-opacity=".28" stroke="#338ced" stroke-width="1.5"/>
+<text x="102" y="156.55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">_Myfirst</text>
+<rect x="176" y="136" width="120" height="32" rx="3" fill="#338ced" fill-opacity=".28" stroke="#338ced" stroke-width="1.5"/>
+<text x="236" y="156.55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">_Mylast</text>
+<rect x="310" y="136" width="120" height="32" rx="3" fill="#338ced" fill-opacity=".28" stroke="#338ced" stroke-width="1.5"/>
+<text x="370" y="156.55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">_Myend</text>
+<rect x="42" y="204" width="66" height="34" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<text x="75" y="225.55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">T</text>
+<rect x="108" y="204" width="66" height="34" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<text x="141" y="225.55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">T</text>
+<rect x="174" y="204" width="66" height="34" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<text x="207" y="225.55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">T</text>
+<rect x="240" y="204" width="66" height="34" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<text x="273" y="225.55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">T</text>
+<rect x="306" y="204" width="66" height="34" rx="3" fill="none" fill-opacity=".28" stroke="#00a888" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="339" y="225.55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">free</text>
+<rect x="372" y="204" width="66" height="34" rx="3" fill="none" fill-opacity=".28" stroke="#00a888" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="405" y="225.55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">free</text>
+<line x1="102" y1="168" x2="42" y2="204" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="236" y1="168" x2="306" y2="204" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="370" y1="168" x2="438" y2="204" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="16" y="266" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#8c8c8c">The T elements sit next to each other. MSVC STL member names.</text>
+<line x1="16" y1="278" x2="464" y2="278" stroke="#3a3a3a"/>
+<text x="16" y="300" text-anchor="start" font-family="ui-monospace, Consolas, monospace" font-size="17" font-weight="700" fill="#dadada">std::list&lt;T&gt;</text>
+<text x="16" y="322" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#8c8c8c">a node per element, each its own heap allocation</text>
+<rect x="30" y="342" width="96" height="32" rx="3" fill="#338ced" fill-opacity=".28" stroke="#338ced" stroke-width="1.5"/>
+<text x="78" y="362.55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">head</text>
+<rect x="126" y="342" width="70" height="32" rx="3" fill="#338ced" fill-opacity=".28" stroke="#338ced" stroke-width="1.5"/>
+<text x="161" y="362.55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">size</text>
+<rect x="30" y="402" width="150" height="32" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<line x1="80" y1="402" x2="80" y2="434" stroke="#8c8c8c" stroke-width="1.5"/>
+<line x1="130" y1="402" x2="130" y2="434" stroke="#8c8c8c" stroke-width="1.5"/>
+<text x="55" y="423" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">prev</text>
+<text x="105" y="423" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">next</text>
+<text x="155" y="423" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">T</text>
+<text x="105" y="454" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#8c8c8c">0x5A10</text>
+<rect x="290" y="430" width="150" height="32" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<line x1="340" y1="430" x2="340" y2="462" stroke="#8c8c8c" stroke-width="1.5"/>
+<line x1="390" y1="430" x2="390" y2="462" stroke="#8c8c8c" stroke-width="1.5"/>
+<text x="315" y="451" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">prev</text>
+<text x="365" y="451" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">next</text>
+<text x="415" y="451" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">T</text>
+<text x="365" y="482" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#8c8c8c">0x9F40</text>
+<rect x="120" y="488" width="150" height="32" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<line x1="170" y1="488" x2="170" y2="520" stroke="#8c8c8c" stroke-width="1.5"/>
+<line x1="220" y1="488" x2="220" y2="520" stroke="#8c8c8c" stroke-width="1.5"/>
+<text x="145" y="509" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">prev</text>
+<text x="195" y="509" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">next</text>
+<text x="245" y="509" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">T</text>
+<text x="195" y="540" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#8c8c8c">0x2C88</text>
+<line x1="78" y1="374" x2="78" y2="402" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="180" y1="418" x2="290" y2="446" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)" marker-start="url(#as)"/>
+<line x1="380" y1="462" x2="240" y2="496" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)" marker-start="url(#as)"/>
+<text x="16" y="560" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#8c8c8c">Two-way links between nodes at unrelated addresses.</text>
+<line x1="16" y1="570" x2="464" y2="570" stroke="#3a3a3a"/>
+<text x="16" y="592" text-anchor="start" font-family="ui-monospace, Consolas, monospace" font-size="17" font-weight="700" fill="#dadada">std::unordered_map&lt;K,V&gt;</text>
+<text x="16" y="614" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#8c8c8c">bucket array, a chain of heap nodes per bucket</text>
+<rect x="28" y="634" width="80" height="32" rx="3" fill="#d28e05" fill-opacity=".28" stroke="#d28e05" stroke-width="1.5"/>
+<text x="68" y="654.55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">ptr</text>
+<rect x="26" y="694" width="92" height="32" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<line x1="72" y1="694" x2="72" y2="726" stroke="#8c8c8c" stroke-width="1.5"/>
+<text x="49" y="715" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">next</text>
+<text x="95" y="715" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">K,V</text>
+<line x1="68" y1="666" x2="72" y2="694" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="34" y="746" width="92" height="32" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<line x1="80" y1="746" x2="80" y2="778" stroke="#8c8c8c" stroke-width="1.5"/>
+<text x="57" y="767" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">next</text>
+<text x="103" y="767" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">K,V</text>
+<line x1="72" y1="726" x2="80" y2="746" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="128" y="634" width="80" height="32" rx="3" fill="#d28e05" fill-opacity=".28" stroke="#d28e05" stroke-width="1.5"/>
+<text x="168" y="654.55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">null</text>
+<rect x="228" y="634" width="80" height="32" rx="3" fill="#d28e05" fill-opacity=".28" stroke="#d28e05" stroke-width="1.5"/>
+<text x="268" y="654.55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">ptr</text>
+<rect x="226" y="694" width="92" height="32" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<line x1="272" y1="694" x2="272" y2="726" stroke="#8c8c8c" stroke-width="1.5"/>
+<text x="249" y="715" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">next</text>
+<text x="295" y="715" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">K,V</text>
+<line x1="268" y1="666" x2="272" y2="694" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="350" y="634" width="80" height="32" rx="3" fill="#d28e05" fill-opacity=".28" stroke="#d28e05" stroke-width="1.5"/>
+<text x="390" y="654.55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">ptr</text>
+<rect x="342" y="694" width="92" height="32" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<line x1="388" y1="694" x2="388" y2="726" stroke="#8c8c8c" stroke-width="1.5"/>
+<text x="365" y="715" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">next</text>
+<text x="411" y="715" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">K,V</text>
+<line x1="390" y1="666" x2="388" y2="694" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="350" y="746" width="92" height="32" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<line x1="396" y1="746" x2="396" y2="778" stroke="#8c8c8c" stroke-width="1.5"/>
+<text x="373" y="767" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">next</text>
+<text x="419" y="767" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">K,V</text>
+<line x1="388" y1="726" x2="396" y2="746" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="342" y="798" width="92" height="32" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<line x1="388" y1="798" x2="388" y2="830" stroke="#8c8c8c" stroke-width="1.5"/>
+<text x="365" y="819" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">next</text>
+<text x="411" y="819" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">K,V</text>
+<line x1="396" y1="778" x2="388" y2="798" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="16" y="868" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#8c8c8c">Simplified. MSVC STL and libstdc++ link every node into one list</text>
+<text x="16" y="888" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#8c8c8c">and each bucket points at its run of nodes.</text>
+<line x1="16" y1="890" x2="464" y2="890" stroke="#3a3a3a"/>
+<text x="16" y="912" text-anchor="start" font-family="ui-monospace, Consolas, monospace" font-size="17" font-weight="700" fill="#dadada">std::deque&lt;T&gt;</text>
+<text x="16" y="934" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#8c8c8c">array of block pointers, fixed-size blocks</text>
+<text x="40" y="960" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#8c8c8c">block pointer array</text>
+<rect x="40" y="968" width="56" height="30" rx="3" fill="#338ced" fill-opacity=".28" stroke="#338ced" stroke-width="1.5"/>
+<text x="68" y="987.55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">p0</text>
+<rect x="96" y="968" width="56" height="30" rx="3" fill="#338ced" fill-opacity=".28" stroke="#338ced" stroke-width="1.5"/>
+<text x="124" y="987.55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">p1</text>
+<rect x="152" y="968" width="56" height="30" rx="3" fill="#338ced" fill-opacity=".28" stroke="#338ced" stroke-width="1.5"/>
+<text x="180" y="987.55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">p2</text>
+<rect x="208" y="968" width="56" height="30" rx="3" fill="#338ced" fill-opacity=".28" stroke="#338ced" stroke-width="1.5"/>
+<text x="236" y="987.55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">p3</text>
+<rect x="36" y="1036" width="22" height="30" rx="3" fill="none" fill-opacity=".28" stroke="#00a888" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="58" y="1036" width="22" height="30" rx="3" fill="none" fill-opacity=".28" stroke="#00a888" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="80" y="1036" width="22" height="30" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<rect x="102" y="1036" width="22" height="30" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<line x1="68" y1="998" x2="80" y2="1036" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="144" y="1036" width="22" height="30" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<rect x="166" y="1036" width="22" height="30" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<rect x="188" y="1036" width="22" height="30" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<rect x="210" y="1036" width="22" height="30" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<line x1="124" y1="998" x2="188" y2="1036" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="252" y="1036" width="22" height="30" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<rect x="274" y="1036" width="22" height="30" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<rect x="296" y="1036" width="22" height="30" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<rect x="318" y="1036" width="22" height="30" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<line x1="180" y1="998" x2="296" y2="1036" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="360" y="1036" width="22" height="30" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<rect x="382" y="1036" width="22" height="30" rx="3" fill="none" fill-opacity=".28" stroke="#00a888" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="404" y="1036" width="22" height="30" rx="3" fill="none" fill-opacity=".28" stroke="#00a888" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="426" y="1036" width="22" height="30" rx="3" fill="none" fill-opacity=".28" stroke="#00a888" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="236" y1="998" x2="404" y2="1036" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="16" y="1094" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#8c8c8c">Blocks are separate allocations. Gaps at both ends are free slots.</text>
+<text x="16" y="1114" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#8c8c8c">MSVC STL blocks are 16 bytes.</text>
+<line x1="16" y1="1120" x2="464" y2="1120" stroke="#3a3a3a"/>
+<text x="16" y="1142" text-anchor="start" font-family="ui-monospace, Consolas, monospace" font-size="17" font-weight="700" fill="#dadada">TArray&lt;T&gt;</text>
+<text x="16" y="1164" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#8c8c8c">pointer to one block, plus two counts</text>
+<rect x="30" y="1184" width="156" height="32" rx="3" fill="#338ced" fill-opacity=".28" stroke="#338ced" stroke-width="1.5"/>
+<text x="108" y="1204.55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">AllocatorInstance</text>
+<rect x="186" y="1184" width="100" height="32" rx="3" fill="#338ced" fill-opacity=".28" stroke="#338ced" stroke-width="1.5"/>
+<text x="236" y="1204.55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">ArrayNum</text>
+<rect x="292" y="1184" width="100" height="32" rx="3" fill="#338ced" fill-opacity=".28" stroke="#338ced" stroke-width="1.5"/>
+<text x="342" y="1204.55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">ArrayMax</text>
+<text x="108" y="1234" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#8c8c8c">data pointer</text>
+<text x="236" y="1234" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#8c8c8c">int32</text>
+<text x="342" y="1234" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#8c8c8c">int32</text>
+<rect x="42" y="1270" width="66" height="34" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<text x="75" y="1291.55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">T</text>
+<rect x="108" y="1270" width="66" height="34" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<text x="141" y="1291.55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">T</text>
+<rect x="174" y="1270" width="66" height="34" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<text x="207" y="1291.55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">T</text>
+<rect x="240" y="1270" width="66" height="34" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<text x="273" y="1291.55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">T</text>
+<rect x="306" y="1270" width="66" height="34" rx="3" fill="none" fill-opacity=".28" stroke="#00a888" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="339" y="1291.55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">free</text>
+<rect x="372" y="1270" width="66" height="34" rx="3" fill="none" fill-opacity=".28" stroke="#00a888" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="405" y="1291.55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">free</text>
+<line x1="108" y1="1240" x2="52" y2="1270" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M42 1313V1318H306V1313" fill="none" stroke="#8c8c8c" stroke-width="1.5"/>
+<text x="174" y="1335" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">ArrayNum = 4 used</text>
+<path d="M42 1343V1348H438V1343" fill="none" stroke="#8c8c8c" stroke-width="1.5"/>
+<text x="240" y="1365" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">ArrayMax = 6 allocated</text>
+<line x1="16" y1="1370" x2="464" y2="1370" stroke="#3a3a3a"/>
+<text x="16" y="1392" text-anchor="start" font-family="ui-monospace, Consolas, monospace" font-size="17" font-weight="700" fill="#dadada">TMap&lt;K,V&gt;</text>
+<text x="16" y="1414" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#8c8c8c">a TSet of TPair&lt;K,V&gt;: a TSparseArray plus a hash array</text>
+<text x="32" y="1440" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#8c8c8c">Hash: first slot index per bucket</text>
+<rect x="32" y="1448" width="64" height="30" rx="3" fill="#d28e05" fill-opacity=".28" stroke="#d28e05" stroke-width="1.5"/>
+<text x="64" y="1467.55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">0</text>
+<rect x="100" y="1448" width="64" height="30" rx="3" fill="#d28e05" fill-opacity=".28" stroke="#d28e05" stroke-width="1.5"/>
+<text x="132" y="1467.55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">-1</text>
+<rect x="168" y="1448" width="64" height="30" rx="3" fill="#d28e05" fill-opacity=".28" stroke="#d28e05" stroke-width="1.5"/>
+<text x="200" y="1467.55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">2</text>
+<rect x="236" y="1448" width="64" height="30" rx="3" fill="#d28e05" fill-opacity=".28" stroke="#d28e05" stroke-width="1.5"/>
+<text x="268" y="1467.55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">5</text>
+<rect x="32" y="1524" width="64" height="46" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<text x="64" y="1543" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">pair</text>
+<text x="64" y="1561" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">next 3</text>
+<text x="35" y="1518" text-anchor="start" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#8c8c8c">#0</text>
+<rect x="100" y="1524" width="64" height="46" rx="3" fill="#e24d8b" fill-opacity=".28" stroke="#e24d8b" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="132" y="1552" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">free</text>
+<text x="103" y="1518" text-anchor="start" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#8c8c8c">#1</text>
+<rect x="168" y="1524" width="64" height="46" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<text x="200" y="1543" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">pair</text>
+<text x="200" y="1561" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">next -1</text>
+<text x="171" y="1518" text-anchor="start" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#8c8c8c">#2</text>
+<rect x="236" y="1524" width="64" height="46" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<text x="268" y="1543" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">pair</text>
+<text x="268" y="1561" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">next 4</text>
+<text x="239" y="1518" text-anchor="start" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#8c8c8c">#3</text>
+<rect x="304" y="1524" width="64" height="46" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<text x="336" y="1543" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">pair</text>
+<text x="336" y="1561" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">next -1</text>
+<text x="307" y="1518" text-anchor="start" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#8c8c8c">#4</text>
+<rect x="372" y="1524" width="64" height="46" rx="3" fill="#00a888" fill-opacity=".28" stroke="#00a888" stroke-width="1.5"/>
+<text x="404" y="1543" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">pair</text>
+<text x="404" y="1561" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#dadada">next -1</text>
+<text x="375" y="1518" text-anchor="start" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="400" fill="#8c8c8c">#5</text>
+<line x1="64" y1="1478" x2="64" y2="1518" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="200" y1="1478" x2="200" y2="1518" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="268" y1="1478" x2="412" y2="1518" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M64 1572C64 1610 268 1610 268 1576" fill="none" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M200 1572C200 1596 336 1596 336 1576" fill="none" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="32" y="1640" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#8c8c8c">Elements are the TSparseArray slots. Slot 1 is a hole on the free list.</text>
+<text x="32" y="1662" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#8c8c8c">next is HashNextId. The next Add reuses the hole.</text>
+</svg>

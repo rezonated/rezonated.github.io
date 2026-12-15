@@ -1,0 +1,62 @@
+/* Interactive demos (layouts/shortcodes/demo.html). Colors follow the site's light and dark theme. */
+figure.demo {
+  --demo-surface: var(--code-background);
+  --demo-border: var(--code-border);
+  --demo-text: var(--content-primary);
+  --demo-text-2: var(--content-secondary);
+  --demo-grid: color-mix(in srgb, var(--content-secondary) 35%, transparent);
+  /* Categorical slots, light steps (dataviz reference palette, fixed order). */
+  --demo-1: #257de0; --demo-2: #f47230; --demo-3: #00b894; --demo-4: #f2a600;
+  --demo-5: #ee7fac; --demo-6: #008a17; --demo-7: #6a4ce2; --demo-8: #ec4647;
+  /* Status colors: always paired with a label or icon. */
+  --demo-good: #0aac23; --demo-warning: #fbb315; --demo-serious: #f18a59; --demo-critical: #dc3c3d;
+  margin: var(--code-margin-top) 0 var(--code-margin-bottom);
+  border: 1px solid var(--demo-border);
+  border-radius: var(--code-border-radius);
+  background: var(--demo-surface);
+  color: var(--demo-text);
+  overflow: hidden;
+}
+.dark figure.demo {
+  --demo-1: #338ced; --demo-2: #e76624; --demo-3: #00a888; --demo-4: #d28e05;
+  --demo-5: #e24d8b; --demo-6: #0aac23; --demo-7: #9887ef; --demo-8: #eb6263;
+}
+figure.demo .demo-stage { position: relative; padding: .75rem; font-size: .9em; line-height: 1.4; }
+figure.demo .demo-fallback { color: var(--demo-text-2); font-style: italic; margin: 0; }
+figure.demo figcaption {
+  padding: .6rem .9rem; border-top: 1px solid var(--demo-border);
+  font-size: var(--caption-font-size); color: var(--demo-text-2);
+}
+figure.demo .demo-controls { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin: .25rem 0 .6rem; }
+figure.demo .demo-slider, figure.demo .demo-choice, figure.demo .demo-check { display: inline-flex; align-items: center; gap: .45rem; }
+figure.demo input[type=range] { width: 9rem; accent-color: var(--demo-1); }
+figure.demo input[type=checkbox] { accent-color: var(--demo-1); }
+figure.demo select, figure.demo .demo-button {
+  font: inherit; color: var(--demo-text); background: var(--background);
+  border: 1px solid var(--demo-border); border-radius: 6px; padding: .2rem .6rem; cursor: pointer;
+}
+figure.demo .demo-button:hover { border-color: var(--demo-text-2); }
+figure.demo .demo-button:focus-visible, figure.demo select:focus-visible, figure.demo input:focus-visible { outline: 2px solid var(--demo-1); outline-offset: 2px; }
+figure.demo .demo-value, figure.demo .demo-readout { font-family: var(--font-mono); font-size: .85em; }
+figure.demo .demo-value { min-width: 3.5em; color: var(--demo-text-2); }
+figure.demo .demo-readout-value { color: var(--demo-text); }
+figure.demo canvas, figure.demo svg { display: block; width: 100%; max-width: 100%; }
+figure.demo .demo-canvas { touch-action: none; }
+figure.demo .demo-tooltip {
+  position: absolute; pointer-events: none; padding: .3rem .5rem; border-radius: 6px;
+  background: var(--background); border: 1px solid var(--demo-border); font-size: .8em; white-space: nowrap;
+}
+@media (max-width: 600px) {
+  figure.demo .demo-stage { min-height: var(--demo-mh, var(--demo-h)) !important; }
+}
+@media (max-width: 480px) {
+  figure.demo .demo-stage { padding: .5rem; }
+  figure.demo input[type=range] { width: 7rem; }
+}
+/* Static diagrams (layouts/shortcodes/diagram.html). */
+figure.diagram { margin: var(--code-margin-top) 0 var(--code-margin-bottom); }
+figure.diagram img { display: block; width: 100%; height: auto; }
+figure.diagram figcaption { margin-top: .5rem; font-size: var(--caption-font-size); color: var(--content-secondary); }
+@media (min-width: 1040px) {
+  figure.diagram-wide { width: 960px; margin-left: calc(50% - 480px); }
+}
